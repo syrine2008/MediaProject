@@ -11,10 +11,11 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
-
+import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media_files')  
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -39,7 +40,11 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'drf_spectacular',
-    'app.core',
+    'core',
+    'media',
+    'app'
+
+   
 ]
 # REST_FRAMEWORK
 REST_FRAMEWORK = {
@@ -59,6 +64,12 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+#ImageKit.io123456
+
+IMAGEKIT_PRIVATE_KEY = "private_VzLNCvtJvM3anfqcaViTDLxgM7Y="
+IMAGEKIT_PUBLIC_KEY = "public_jYcA14/uEfdBXVQc8jBplgFS9HM="
+IMAGEKIT_URL_ENDPOINT = "https://upload.imagekit.io/api/v1/files/upload"
+
 
 ROOT_URLCONF = 'app.urls'
 
@@ -79,15 +90,46 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'app.wsgi.application'
 
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Todo API",
+    "DESCRIPTION": "API for Todo app",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+}
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'media',
+#         'PSQL_USER':'media',
+#         'PSQL_PASSWORD':'media',
+#         'PSQL_DB':'media',
+#         'HOST': 'db',
+#         'PORT': '5432',  
+#     }
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv("PSQL_DB"),
+        'USER': os.getenv("PSQL_USER"),
+        'PASSWORD': os.getenv("PSQL_PASSWORD"),
+        'HOST': 'mediaproject-db-1',
+        'PORT': '5432',
     }
+ }
+MONGO = {
+    "HOST": os.getenv("MONGO_HOST", "mongo"),
+    "PORT": int(os.getenv("MONGO_PORT", 27017)),
+    "USER": os.getenv("MONGO_USER", "media"),
+    "PASSWORD": os.getenv("MONGO_PASSWORD", "media"),
+}
+REDIS = {
+    "HOST": os.getenv("REDIS_HOST", "redis"),
+    "PORT": int(os.getenv("REDIS_PORT", 6379)),
+    "PASSWORD": os.getenv("REDIS_PASSWORD", "media"),                 
 }
 
 
