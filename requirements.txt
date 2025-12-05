@@ -1,0 +1,7 @@
+Django==5.2.8
+drf-spectacular
+djangorestframework
+psycopg2-binary
+pymongo
+redis
+requests
